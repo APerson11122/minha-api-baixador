@@ -1,8 +1,8 @@
-const socket=io();const byId=id=>document.getElementById(id);let joined=false;
-byId("join-room").addEventListener("click",()=>{const code=byId("room-input").value.trim(),name=byId("player-name").value.trim()||"Jogador";
- if(!/^\d{5}$/.test(code)){byId("mobile-status").textContent="O código deve ter 5 números.";return;}
- socket.emit("room:join",{code,name},result=>{if(!result?.ok){byId("mobile-status").textContent=result?.error||"Não foi possível entrar.";return;}
- joined=true;byId("joined-code").textContent=result.room.code;byId("joined-name").textContent=name;byId("controller").classList.remove("hidden");byId("join-panel").classList.add("hidden");});
-});
-byId("mobile-character").addEventListener("change",e=>{if(joined)socket.emit("player:character",{character:e.target.value});});
-socket.on("game:start",()=>{const s=document.querySelector(".inner-tracker .eyebrow");if(s)s.textContent="PARTIDA A DECORRER";});
+const socket=io();let joined=false,room=null;const $=id=>document.getElementById(id);
+$("join-btn").onclick=()=>socket.emit("room:join",{code:$("code-input").value.trim(),name:$("name").value.trim()||"Jogador"},r=>{if(!r.ok){$("join-status").textContent=r.error;return}joined=true;room=r.room;$("join").classList.add("hidden");$("member").classList.remove("hidden");$("room-code").textContent=r.room.code;$("hello").textContent="Olá, "+($("name").value.trim()||"Jogador")+"!";render(r.room)});
+function render(r){room=r;const c=r.choreographies.find(x=>x.id===r.selectedChoreo);$("character").replaceChildren();(c?.members||[]).forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("character").append(o)});if(c&&c.members.length)$("character").value=c.members[0];}
+socket.on("room:update",r=>{if(joined&&r.code===room.code)render(r)});
+$("yes").onclick=()=>{socket.emit("player:ready",{wantsToPlay:true});$("choice").textContent="Escolheste jogar."};
+$("no").onclick=()=>{socket.emit("player:ready",{wantsToPlay:false});$("choice").textContent="Vais assistir."};
+$("character").onchange=()=>socket.emit("player:character",{character:$("character").value});
+socket.on("game:countdown",()=>{$("choice").textContent="A partida vai começar!";});

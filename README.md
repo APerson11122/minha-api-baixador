@@ -1,21 +1,16 @@
-# Dance Arena
+# Dance Arena v2
+Render Web Service:
+- Build: `npm install`
+- Start: `npm start`
 
-## Render
-- New → Web Service
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Runtime: Node
+PC: abre `/`, cria sala e controla o início.
+Telemóvel: abre `/mobile.html`, introduz o código e escolhe jogar ou assistir.
 
-## Utilização
-1. Abre o site no PC e cria uma sala.
-2. Abre `/mobile.html` no telemóvel e introduz o código.
-3. Ativa a câmara em cada dispositivo e permite o acesso.
-4. Mantém a mão direita visível.
+O anfitrião pode adicionar links do YouTube, escolher mirror e definir a lista de integrantes separadas por vírgulas. O vídeo fica bloqueado até ao início autorizado pelo anfitrião e a contagem decrescente 3-2-1.
 
-## Reconhecimento
-Esta versão usa MediaPipe Hands no navegador para localizar a mão e detetar movimentos direcionais básicos. A pontuação atual recompensa movimentos detetados, mas **não é ainda uma comparação sincronizada com a coreografia**. Para isso é necessário criar uma sequência de posições de referência com tempos associados ao vídeo.
-
-A câmara requer HTTPS (o endereço Render já usa HTTPS) ou localhost. O processamento de imagem é feito no dispositivo; o servidor recebe apenas estado de ligação e pontos.
-
-## Nota
-O vídeo é incorporado do YouTube e não é descarregado nem redistribuído. O projeto é um protótipo de fãs não oficial.
+Limitações honestas:
+- A lista de integrantes é fornecida pelo anfitrião; não é extraída automaticamente do vídeo.
+- O MediaPipe deteta a mão e movimentos direcionais básicos, mas ainda não avalia a correspondência temporal com uma coreografia.
+- O espelhamento é aplicado à área do vídeo incorporado; a experiência e os controlos do YouTube podem variar.
+- A reprodução pode ser bloqueada pelas definições do navegador ou pelo próprio vídeo.
+- Para reconhecimento coreográfico real, é necessário gerar/anotar uma sequência de movimentos de referência por tempo e comparar com o tracking.

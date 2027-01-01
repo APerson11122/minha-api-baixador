@@ -1,0 +1,13 @@
+const socket=io();let room=null,player=null,yt=null,selected=null;
+const $=id=>document.getElementById(id);
+$("create").onclick=()=>socket.emit("room:create",{name:"Anfitrião"},r=>{if(!r.ok)return;room=r.room;$("lobby").classList.remove("hidden");$("code").textContent=r.room.code;render(r.room);});
+function render(r){room=r;$("players").replaceChildren();r.players.forEach(p=>{const d=document.createElement("div");d.className="player-row";const a=document.createElement("span");a.textContent=(p.host?"★ ":"") + p.name;const b=document.createElement("span");b.textContent=p.host?"ANFITRIÃO":p.wantsToPlay?"VAI JOGAR":"A ASSISTIR";d.append(a,b);$("players").append(d)});$("phase").textContent=r.phase.toUpperCase();const select=$("choreo-list");const old=select.value;select.replaceChildren();r.choreographies.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.title;select.append(o)});select.value=r.selectedChoreo||old;const c=r.choreographies.find(x=>x.id===r.selectedChoreo);if(c){selected=c;$("video-heading").textContent=c.title;setupVideo(c);}}
+socket.on("room:update",r=>{if(room&&r.code===room.code)render(r)});
+$("add-choreo").onclick=()=>{const members=$("members").value.split(",").map(x=>x.trim()).filter(Boolean);socket.emit("choreo:add",{url:$("video-url").value,title:$("video-title").value,mirror:$("mirror").checked,members},res=>{$("host-status").textContent=res.ok?"Coreografia adicionada.":res.error;});};
+$("choreo-list").onchange=()=>socket.emit("choreo:select",{id:$("choreo-list").value});
+$("start").onclick=()=>socket.emit("game:start",{},res=>{$("host-status").textContent=res.ok?"A preparar a partida…":res.error});
+function setupVideo(c){$("mirror-layer").style.transform=c.mirror?"scaleX(-1)":"none";if(yt&&yt.loadVideoById){yt.cueVideoById(c.videoId);yt.pauseVideo();}else if(window.YT&&YT.Player&&!yt){yt=new YT.Player("yt-player",{videoId:c.videoId,playerVars:{autoplay:0,controls:1,rel:0,playsinline:1},events:{onReady:()=>yt.pauseVideo()}});} }
+window.onYouTubeIframeAPIReady=()=>{if(selected)setupVideo(selected)};
+function countdown(){const el=$("countdown");$("video-lock").classList.remove("hidden");el.classList.remove("hidden");let n=3;el.textContent=n;const t=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(t);el.textContent="DANÇA!";setTimeout(()=>{el.classList.add("hidden");$("video-lock").classList.add("hidden");$("video-state").textContent="A DECORRER";if(yt?.playVideo)yt.playVideo();socket.emit("game:playing");},500)}},1000)}
+socket.on("game:countdown",()=>{countdown();$("video-state").textContent="CONTAGEM DECRESCENTE"});
+socket.on("game:playing",()=>{$("video-state").textContent="A DECORRER"});
