@@ -1,11 +1,9 @@
 {
   "name": "dance-arena",
-  "version": "1.0.0",
-  "description": "Jogo de dança multiplayer com salas por código",
+  "version": "1.1.0",
+  "description": "Dance Arena multiplayer com tracking da mão direita",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
+  "scripts": { "start": "node server.js" },
   "dependencies": {
     "express": "^4.21.2",
     "socket.io": "^4.8.1"

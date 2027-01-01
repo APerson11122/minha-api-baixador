@@ -1,83 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d20">
-  <title>Dance Arena — PC</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d20"><title>Dance Arena — PC</title>
   <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="/">✦ DANCE ARENA</a>
-      <span class="device-pill" id="device-label">A detetar dispositivo…</span>
-    </header>
-
-    <section class="hero">
-      <div>
-        <p class="eyebrow">A TUA PISTA. A TUA EQUIPA.</p>
-        <h1>Está na hora<br><span>de dançar.</span></h1>
-        <p class="muted">Cria uma sala no computador e liga os telemóveis com o código.</p>
-        <div class="actions">
-          <button class="primary" id="create-room">Criar sala</button>
-          <a class="secondary button-link" href="/mobile.html">Entrar pelo telemóvel</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Ilustração de dança">
-        <div class="disc">✦</div><div class="art-word">DANCE<br>WITH<br>YOUR<br>CREW</div>
-      </div>
-    </section>
-
-    <section class="game-grid">
-      <div class="panel song-panel">
-        <div class="section-heading">
-          <div><p class="eyebrow">MÚSICA EM DESTAQUE</p><h2>PINKY UP</h2></div>
-          <span class="tag">STUDIO CHOOM</span>
-        </div>
-        <div class="video-wrap">
-          <iframe id="dance-video"
-            src="https://www.youtube-nocookie.com/embed/f58F9krquUc?rel=0"
-            title="Vídeo de dança Pinky Up — Studio Choom"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <p class="muted small">Vídeo incorporado do YouTube. Usa os controlos do próprio vídeo para reproduzir e pausar.</p>
-      </div>
-
-      <aside class="panel room-panel">
-        <p class="eyebrow">A TUA SALA</p>
-        <div id="room-empty">
-          <h2>Junta a equipa</h2>
-          <p class="muted">Cria uma sala para receber um código de entrada.</p>
-        </div>
-        <div id="room-details" class="hidden">
-          <p class="muted small">CÓDIGO DA SALA</p>
-          <div class="room-code" id="room-code">-----</div>
-          <p class="muted small">No telemóvel, abre este site e escolhe “Entrar numa sala”.</p>
-          <div class="player-list" id="player-list"></div>
-          <button class="primary full" id="start-game">Começar partida</button>
-        </div>
-        <p class="status" id="status" role="status">À espera de criar uma sala.</p>
-      </aside>
-    </section>
-
-    <section class="panel characters-panel">
-      <p class="eyebrow">ESCOLHE A TUA INTEGRANTE</p>
-      <h2>Quem vais acompanhar?</h2>
-      <div class="characters" id="characters">
-        <button class="character selected" data-character="Daniela"><span>Ｄ</span>Daniela</button>
-        <button class="character" data-character="Lara"><span>Ｌ</span>Lara</button>
-        <button class="character" data-character="Manon"><span>Ｍ</span>Manon</button>
-        <button class="character" data-character="Megan"><span>Ｍ</span>Megan</button>
-        <button class="character" data-character="Sophia"><span>Ｓ</span>Sophia</button>
-        <button class="character" data-character="Yoonchae"><span>Ｙ</span>Yoonchae</button>
-      </div>
-      <p class="muted small">A seleção é uma identificação de jogador; não altera o vídeo nem representa uma análise automática da coreografia.</p>
-    </section>
-    <footer>Dance Arena · Projeto de fãs não oficial. Vídeo e música pertencem aos respetivos titulares.</footer>
-  </main>
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="/game.js"></script>
-</body>
-</html>
+<main class="shell">
+  <header class="topbar"><a class="brand" href="/">✦ DANCE ARENA</a><span class="device-pill" id="device-label">MODO PC</span></header>
+  <section class="hero">
+    <div><p class="eyebrow">A TUA PISTA. A TUA EQUIPA.</p><h1>Está na hora<br><span>de dançar.</span></h1>
+      <p class="muted">Cria uma sala no computador e liga os telemóveis com o código.</p>
+      <div class="actions"><button class="primary" id="create-room">Criar sala</button><a class="secondary button-link" href="/mobile.html">Entrar pelo telemóvel</a></div>
+    </div>
+    <div class="hero-art"><div class="disc">✦</div><div class="art-word">DANCE<br>WITH<br>YOUR<br>CREW</div></div>
+  </section>
+  <section class="game-grid">
+    <div class="panel song-panel">
+      <div class="section-heading"><div><p class="eyebrow">MÚSICA EM DESTAQUE</p><h2>PINKY UP</h2></div><span class="tag">STUDIO CHOOM</span></div>
+      <div class="video-wrap"><iframe id="dance-video" src="https://www.youtube-nocookie.com/embed/f58F9krquUc?rel=0" title="Vídeo de dança" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <p class="muted small">Vídeo incorporado do YouTube. Inicia a reprodução manualmente.</p>
+    </div>
+    <aside class="panel room-panel"><p class="eyebrow">A TUA SALA</p>
+      <div id="room-empty"><h2>Junta a equipa</h2><p class="muted">Cria uma sala para receber um código.</p></div>
+      <div id="room-details" class="hidden"><p class="muted small">CÓDIGO DA SALA</p><div class="room-code" id="room-code">-----</div><p class="muted small">Abre este site no telemóvel e introduz o código.</p><div class="player-list" id="player-list"></div><button class="primary full" id="start-game">Começar partida</button></div>
+      <p class="status" id="status" role="status">À espera de criar uma sala.</p>
+    </aside>
+  </section>
+  <section class="panel tracker-panel">
+    <div class="section-heading"><div><p class="eyebrow">CÂMARA E MOVIMENTOS</p><h2>Tracking da mão direita</h2></div><span class="tag" id="tracking-state">DESLIGADO</span></div>
+    <p class="muted small">Permite a câmara e mantém a mão visível. O processamento é feito no teu dispositivo.</p>
+    <div class="tracker-layout">
+      <div class="camera-frame"><video id="camera-video" playsinline muted></video><canvas id="camera-canvas"></canvas><div class="camera-placeholder" id="camera-placeholder">A pré-visualização da câmara aparece aqui</div></div>
+      <div class="tracker-info"><button class="primary full" id="camera-start">Ativar câmara</button><button class="secondary full" id="camera-stop" disabled>Desativar câmara</button><div class="metric"><span>Estado</span><strong id="hand-status">À espera da câmara</strong></div><div class="metric"><span>Movimento detetado</span><strong id="hand-move">—</strong></div><div class="metric"><span>Pontos nesta sessão</span><strong id="local-score">0</strong></div><p class="muted tiny">Esta versão deteta a mão direita e movimentos básicos. Ainda não compara a sequência exata da coreografia com o vídeo.</p></div>
+    </div>
+  </section>
+  <section class="panel characters-panel"><p class="eyebrow">ESCOLHE A TUA INTEGRANTE</p><h2>Quem vais acompanhar?</h2>
+    <div class="characters" id="characters"><button class="character selected" data-character="Daniela"><span>D</span>Daniela</button><button class="character" data-character="Lara"><span>L</span>Lara</button><button class="character" data-character="Manon"><span>M</span>Manon</button><button class="character" data-character="Megan"><span>M</span>Megan</button><button class="character" data-character="Sophia"><span>S</span>Sophia</button><button class="character" data-character="Yoonchae"><span>Y</span>Yoonchae</button></div>
+  </section>
+  <footer>Dance Arena · Projeto de fãs não oficial. Vídeo e música pertencem aos respetivos titulares.</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/game.js"></script><script src="/tracker.js"></script>
+</body></html>
