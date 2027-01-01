@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <title>Dance Arena — Comando</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="mobile-shell">
+    <header class="topbar"><a class="brand" href="/">✦ DANCE ARENA</a><span class="device-pill">COMANDO</span></header>
+    <section class="panel mobile-panel">
+      <p class="eyebrow">ENTRA NA PARTIDA</p>
+      <h1>Entra na<br><span>tua sala.</span></h1>
+      <label for="player-name">O teu nome</label>
+      <input id="player-name" maxlength="18" placeholder="Ex.: Alex" autocomplete="nickname">
+      <label for="room-input">Código da sala</label>
+      <input id="room-input" inputmode="numeric" maxlength="5" placeholder="Ex.: 48291">
+      <button class="primary full" id="join-room">Entrar na sala</button>
+      <p class="status" id="mobile-status" role="status">Introduz o código mostrado no computador.</p>
+    </section>
+
+    <section class="panel hidden" id="controller">
+      <p class="eyebrow">LIGADO À SALA <strong id="joined-code"></strong></p>
+      <h2>Olá, <span id="joined-name">jogador</span>!</h2>
+      <label for="mobile-character">Escolhe a integrante</label>
+      <select id="mobile-character">
+        <option>Daniela</option><option>Lara</option><option>Manon</option>
+        <option>Megan</option><option>Sophia</option><option>Yoonchae</option>
+      </select>
+      <div class="controller-note">
+        <span class="pulse"></span>
+        <div><strong>Comando ligado</strong><p class="muted small">Mantém esta página aberta durante a partida.</p></div>
+      </div>
+      <p class="muted small">Nesta versão inicial, o telemóvel serve para entrar na sala e escolher a personagem. A deteção real dos movimentos pela câmara e a pontuação automática ainda não estão implementadas.</p>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/mobile.js"></script>
+</body>
+</html>
